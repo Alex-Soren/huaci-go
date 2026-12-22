@@ -1,0 +1,58 @@
+name: release-go
+
+# 推一个版本标签（v1.2.3）就构建并建 Release，产物直接挂在 Release 上：
+#   huaci.exe（单个文件，下载即用）和 huaci-go-v<版本>-win64.zip（带说明和许可证）。
+#
+#   git tag v0.1.0 && git push origin v0.1.0
+
+on:
+  push:
+    tags: ["v*", "go-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 装 1.27 系列最新的补丁版：标准库的安全修复都在补丁版里
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          check-latest: true
+
+      - name: Vet and test
+        run: |
+          go vet ./...
+          go test -short ./...
+
+      - name: Build
+        shell: pwsh
+        run: |
+          # v1.2.3（或旧的 go-v1.2.3）→ 1.2.3；手动触发（分支上）就不传版本号，脚本会用源码里的
+          $v = "${{ github.ref_name }}"
+          if ($v -match '^(go-)?v\d') { ./build.ps1 -Version ($v -replace '^(go-)?v', '') } else { ./build.ps1 }
+
+      - name: Keep the build as a workflow artifact (manual runs)
+        if: "!(startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/go-v'))"
+        uses: actions/upload-artifact@v4
+        with:
+          name: huaci-go-win64
+          path: |
+            build/huaci.exe
+            build/huaci-go-v*-win64.zip
+          if-no-files-found: error
+
+      - name: Upload to the release
+        if: "startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/go-v')"
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          files: |
+            build/huaci.exe
+            build/huaci-go-v*-win64.zip
+          generate_release_notes: true

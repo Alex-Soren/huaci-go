@@ -1,0 +1,15 @@
+# 构建产物和 build.ps1 生成的资源对象
+build/
+*.syso
+/huaci.exe
+
+# 本地数据：config.json 里可能有 API Key
+config.json
+usage.json
+*.log
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store
+.zcode/

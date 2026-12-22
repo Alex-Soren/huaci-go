@@ -1,0 +1,910 @@
+{
+ "script": [
+  [
+   "",
+   "auto"
+  ],
+  [
+   "   ",
+   "auto"
+  ],
+  [
+   "hello world",
+   "auto"
+  ],
+  [
+   "photosynthesis",
+   "auto"
+  ],
+  [
+   "Hello, world",
+   "auto"
+  ],
+  [
+   "你好，世界",
+   "zh"
+  ],
+  [
+   "你好世界",
+   "zh"
+  ],
+  [
+   "今天天气不错，适合出去走走。",
+   "zh"
+  ],
+  [
+   "こんにちは世界",
+   "ja"
+  ],
+  [
+   "カタカナ",
+   "ja"
+  ],
+  [
+   "日本語のテキスト 100%",
+   "ja"
+  ],
+  [
+   "你好世界です",
+   "ja"
+  ],
+  [
+   "안녕하세요 세계",
+   "ko"
+  ],
+  [
+   "한국어 텍스트",
+   "ko"
+  ],
+  [
+   "mixed 中文 and english words here",
+   "auto"
+  ],
+  [
+   "这是中文 this is a long text with mostly latin letters",
+   "auto"
+  ],
+  [
+   "βήτα alpha γάμμα",
+   "auto"
+  ],
+  [
+   "Привет мир",
+   "auto"
+  ],
+  [
+   "Émile déjà vu",
+   "auto"
+  ],
+  [
+   "网页设计<html>&amp;",
+   "auto"
+  ],
+  [
+   "a b",
+   "auto"
+  ],
+  [
+   "x　y",
+   "auto"
+  ],
+  [
+   " foo",
+   "auto"
+  ],
+  [
+   "  trim  ",
+   "auto"
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字",
+   "zh"
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字",
+   "zh"
+  ],
+  [
+   "word word word word word ",
+   "auto"
+  ]
+ ],
+ "word": [
+  [
+   "",
+   false
+  ],
+  [
+   "   ",
+   false
+  ],
+  [
+   "hello world",
+   false
+  ],
+  [
+   "photosynthesis",
+   true
+  ],
+  [
+   "Hello, world",
+   false
+  ],
+  [
+   "你好，世界",
+   false
+  ],
+  [
+   "你好世界",
+   true
+  ],
+  [
+   "今天天气不错，适合出去走走。",
+   false
+  ],
+  [
+   "こんにちは世界",
+   true
+  ],
+  [
+   "カタカナ",
+   true
+  ],
+  [
+   "日本語のテキスト 100%",
+   false
+  ],
+  [
+   "你好世界です",
+   true
+  ],
+  [
+   "안녕하세요 세계",
+   false
+  ],
+  [
+   "한국어 텍스트",
+   false
+  ],
+  [
+   "mixed 中文 and english words here",
+   false
+  ],
+  [
+   "这是中文 this is a long text with mostly latin letters",
+   false
+  ],
+  [
+   "βήτα alpha γάμμα",
+   false
+  ],
+  [
+   "Привет мир",
+   false
+  ],
+  [
+   "Émile déjà vu",
+   false
+  ],
+  [
+   "网页设计<html>&amp;",
+   false
+  ],
+  [
+   "a b",
+   false
+  ],
+  [
+   "x　y",
+   false
+  ],
+  [
+   " foo",
+   true
+  ],
+  [
+   "  trim  ",
+   true
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字",
+   true
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字",
+   false
+  ],
+  [
+   "word word word word word ",
+   false
+  ]
+ ],
+ "pick": [
+  [
+   "",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "   ",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "   ",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "   ",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "hello world",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "hello world",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "hello world",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "photosynthesis",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "photosynthesis",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "photosynthesis",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "Hello, world",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "Hello, world",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "Hello, world",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "你好，世界",
+   [
+    "zh",
+    "en"
+   ]
+  ],
+  [
+   "你好，世界",
+   [
+    "zh",
+    "zh-CN"
+   ]
+  ],
+  [
+   "你好，世界",
+   [
+    "zh",
+    "ja"
+   ]
+  ],
+  [
+   "你好世界",
+   [
+    "zh",
+    "en"
+   ]
+  ],
+  [
+   "你好世界",
+   [
+    "zh",
+    "zh-CN"
+   ]
+  ],
+  [
+   "你好世界",
+   [
+    "zh",
+    "ja"
+   ]
+  ],
+  [
+   "今天天气不错，适合出去走走。",
+   [
+    "zh",
+    "en"
+   ]
+  ],
+  [
+   "今天天气不错，适合出去走走。",
+   [
+    "zh",
+    "zh-CN"
+   ]
+  ],
+  [
+   "今天天气不错，适合出去走走。",
+   [
+    "zh",
+    "ja"
+   ]
+  ],
+  [
+   "こんにちは世界",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "こんにちは世界",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "こんにちは世界",
+   [
+    "ja",
+    "ja"
+   ]
+  ],
+  [
+   "カタカナ",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "カタカナ",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "カタカナ",
+   [
+    "ja",
+    "ja"
+   ]
+  ],
+  [
+   "日本語のテキスト 100%",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "日本語のテキスト 100%",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "日本語のテキスト 100%",
+   [
+    "ja",
+    "ja"
+   ]
+  ],
+  [
+   "你好世界です",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "你好世界です",
+   [
+    "ja",
+    "zh-CN"
+   ]
+  ],
+  [
+   "你好世界です",
+   [
+    "ja",
+    "ja"
+   ]
+  ],
+  [
+   "안녕하세요 세계",
+   [
+    "ko",
+    "zh-CN"
+   ]
+  ],
+  [
+   "안녕하세요 세계",
+   [
+    "ko",
+    "zh-CN"
+   ]
+  ],
+  [
+   "안녕하세요 세계",
+   [
+    "ko",
+    "ja"
+   ]
+  ],
+  [
+   "한국어 텍스트",
+   [
+    "ko",
+    "zh-CN"
+   ]
+  ],
+  [
+   "한국어 텍스트",
+   [
+    "ko",
+    "zh-CN"
+   ]
+  ],
+  [
+   "한국어 텍스트",
+   [
+    "ko",
+    "ja"
+   ]
+  ],
+  [
+   "mixed 中文 and english words here",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "mixed 中文 and english words here",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "mixed 中文 and english words here",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "这是中文 this is a long text with mostly latin letters",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "这是中文 this is a long text with mostly latin letters",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "这是中文 this is a long text with mostly latin letters",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "βήτα alpha γάμμα",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "βήτα alpha γάμμα",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "βήτα alpha γάμμα",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "Привет мир",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "Привет мир",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "Привет мир",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "Émile déjà vu",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "Émile déjà vu",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "Émile déjà vu",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "网页设计<html>&amp;",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "网页设计<html>&amp;",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "网页设计<html>&amp;",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "a b",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "a b",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "a b",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "x　y",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "x　y",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "x　y",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   " foo",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   " foo",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   " foo",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "  trim  ",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "  trim  ",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "  trim  ",
+   [
+    "auto",
+    "ja"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字",
+   [
+    "zh",
+    "en"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字",
+   [
+    "zh",
+    "zh-CN"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字",
+   [
+    "zh",
+    "ja"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字",
+   [
+    "zh",
+    "en"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字",
+   [
+    "zh",
+    "zh-CN"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字",
+   [
+    "zh",
+    "ja"
+   ]
+  ],
+  [
+   "word word word word word ",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "word word word word word ",
+   [
+    "auto",
+    "zh-CN"
+   ]
+  ],
+  [
+   "word word word word word ",
+   [
+    "auto",
+    "ja"
+   ]
+  ]
+ ],
+ "same": [
+  [
+   "あいうえおかきくけこ",
+   "あいうえおかきくけこ",
+   true
+  ],
+  [
+   "abcdefgh",
+   "ijklmnop",
+   false
+  ],
+  [
+   "hello",
+   "hello",
+   false
+  ],
+  [
+   "这是完全相同的两段文字用于测试",
+   "这是完全相同的两段文字用于测试",
+   true
+  ],
+  [
+   "The quick brown fox jumps",
+   "The quick brown fox jumps",
+   true
+  ],
+  [
+   "这是原文内容很长的一段话",
+   "这是译文内容很长的一段话",
+   true
+  ],
+  [
+   "abcdefghij",
+   "abcdefghijxxxx",
+   true
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "bbbbbbbbbb",
+   false
+  ],
+  [
+   "発売中！最新作",
+   "発売中！最新作",
+   false
+  ]
+ ],
+ "chunks": [
+  [
+   "",
+   10,
+   []
+  ],
+  [
+   "短文本",
+   10,
+   [
+    "短文本"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+   100,
+   [
+    "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+    "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+    "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字。文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+   100,
+   [
+    "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字。",
+    "文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文"
+   ]
+  ],
+  [
+   "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字。文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+   100,
+   [
+    "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字。文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文",
+    "文文文文文文文文文文文文文文文文文文文文文"
+   ]
+  ],
+  [
+   "Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. ",
+   100,
+   [
+    "Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello ",
+    "world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. ",
+    "Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello ",
+    "world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world. Hello world."
+   ]
+  ],
+  [
+   "第一行\n第二行\n第三行\n第四行",
+   100,
+   [
+    "第一行\n第二行\n第三行\n第四行"
+   ]
+  ],
+  [
+   "  带空白  ",
+   100,
+   [
+    "带空白"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   130,
+   [
+    "word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+    "word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+    "word word word word word word word word"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*", "go-v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  go:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 装 1.27 系列最新的补丁版：标准库的安全修复都在补丁版里
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          check-latest: true
+
+      - name: Vet
+        run: go vet ./...
+
+      # -short：跳过要桌面、要联网、要 OCR 语言包的实测项（那些只在本机跑）
+      - name: Test
+        run: go test -short ./...
+
+      - name: Build
+        run: go build ./...

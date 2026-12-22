@@ -1,0 +1,36 @@
+{
+  "provider": "google",
+  "target": "zh-CN",
+  "auto_swap": true,
+  "bubble": true,
+  "bubble_style": "pill_light",
+  "bubble_need_ibeam": true,
+  "tray": true,
+  "restore_clipboard": true,
+  "panel_width": 460,
+  "ocr_engine": "auto",
+  "ocr_mode": "ocr",
+  "proxy": "",
+  "llm": {
+    "api_key": "",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat"
+  },
+  "vision": {
+    "api_key": "",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4o-mini"
+  },
+  "aliyun": {
+    "access_key_id": "",
+    "access_key_secret": "",
+    "endpoint": "https://mt.aliyuncs.com"
+  },
+  "tts": {
+    "provider": "google",
+    "auto_play": false,
+    "slow": false,
+    "volume": 100
+  },
+  "appearance": "dark"
+}
