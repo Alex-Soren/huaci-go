@@ -375,7 +375,8 @@ type INPUT struct {
 }
 
 // SendCtrlKey 模拟按下 Ctrl + key（'C'、'Q' 等）。
-func SendCtrlKey(key byte) {
+// 返回 SendInput 收下的输入条数：4 是正常，0 是系统没收（多半是对面窗口权限更高，UIPI 拦下了）。
+func SendCtrlKey(key byte) int {
 	vk := uintptr(key)
 	if key >= 'a' && key <= 'z' {
 		vk = uintptr(key - 'a' + 'A')
@@ -388,7 +389,8 @@ func SendCtrlKey(key byte) {
 		return INPUT{Type: INPUT_KEYBOARD, Ki: keybdInput{WVk: uint16(v), DwFlags: flags}}
 	}
 	arr := []INPUT{in(VK_CONTROL, false), in(vk, false), in(vk, true), in(VK_CONTROL, true)}
-	pSendInput.Call(uintptr(len(arr)), uintptr(unsafe.Pointer(&arr[0])), unsafe.Sizeof(arr[0]))
+	r, _, _ := pSendInput.Call(uintptr(len(arr)), uintptr(unsafe.Pointer(&arr[0])), unsafe.Sizeof(arr[0]))
+	return int(r)
 }
 
 func keyDown(vk uintptr) bool {

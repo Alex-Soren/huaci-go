@@ -48,6 +48,7 @@ type App struct {
 	// 只在钩子线程里访问
 	swallowUp bool
 	lastDrag  time.Time
+	dragAt    atomic.Int64 // 上一次划完的时刻（Unix 毫秒）：取词失败时记进日志，看"划完到点气泡隔了多久"
 
 	// 只在 UI 线程访问
 	bubbleGen int // 气泡自动隐藏的代数，用来作废过期的定时
@@ -196,6 +197,7 @@ func (a *App) onHook(ev win32.HookEvent) bool {
 			return false
 		}
 		a.lastDrag = time.Now()
+		a.dragAt.Store(time.Now().UnixMilli())
 		a.push(evDrag{ev.X, ev.Y})
 	case "key":
 		if ev.Vk == win32.VK_ESCAPE {
@@ -491,8 +493,9 @@ func (a *App) work(x, y, gen int) {
 	text, err := selectx.CopySelection(a.cfg.Load().RestoreClipboard)
 	switch {
 	case errors.Is(err, selectx.ErrNoCopy):
-		// 记下是哪个程序没理 Ctrl+C：日志里光有"剪贴板没变"没法接着查
-		logging.Log("取词失败：程序没有响应 Ctrl+C。前台程序：%s", win32.ForegroundProgram())
+		// 记下是哪个程序没理 Ctrl+C、离划完隔了多久：日志里光有"剪贴板没变"没法接着查
+		logging.Log("取词失败：程序没有响应 Ctrl+C。前台程序：%s；离划完过了 %d 毫秒",
+			win32.ForegroundProgram(), time.Now().UnixMilli()-a.dragAt.Load())
 		a.push(evError{x, y, gen, msgNoCopy})
 		return
 	case errors.Is(err, selectx.ErrNotText):

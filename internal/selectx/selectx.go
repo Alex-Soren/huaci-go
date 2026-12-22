@@ -6,6 +6,7 @@ package selectx
 
 import (
 	"errors"
+	"runtime"
 	"strings"
 	"time"
 	"unsafe"
@@ -26,13 +27,15 @@ var (
 	ErrBlank = errors.New("选中的只有空白")
 )
 
-// 等剪贴板变化的时长。第一下 Ctrl+C 等 firstWait，没等到再发一下、再等 secondWait。
+// 等剪贴板变化的时长。第一下 Ctrl+C 等 firstWait，没等到再发、再等；三下都等不到才算失败。
 //
 // 只发一次、等得又短的话，快速划选之后最容易落空：这时程序往往正忙着处理刚划出来的选区
 // （拼写检查、页面自己的划词脚本……），Ctrl+C 排在那堆活儿后面，等它处理完再发一下就赶上了。
+// 日志里见过"第一下落空"的情况，第三下是多给的一次机会。
 const (
 	firstWait  = 450 * time.Millisecond
 	secondWait = 700 * time.Millisecond
+	thirdWait  = 600 * time.Millisecond
 )
 
 // 备份哪些格式：只备份这些常见的、内容已经就绪的格式。
@@ -135,6 +138,11 @@ func utf16Bytes(u []uint16) []byte {
 func CopySelection(restore bool) (string, error) {
 	done := make(chan result, 1)
 	go func() {
+		// 剪贴板是"谁打开谁关"：OpenClipboard 和 CloseClipboard 得在同一个线程上。
+		// 不钉住的话，协程半路被调度到别的线程上，关的时候就会失败（ERROR_CLIPBOARD_NOT_OPEN），
+		// 原来那个线程一直开着剪贴板。
+		runtime.LockOSThread()
+		defer runtime.UnlockOSThread()
 		defer func() {
 			if r := recover(); r != nil {
 				done <- result{err: ErrBusy}
@@ -165,13 +173,30 @@ func copySelection(restore bool) result {
 	}
 
 	t0 := time.Now()
-	text, seq, err := tryCopy(seqBefore, firstWait)
-	if err == ErrNoCopy { // 没等到：再发一下
-		logging.Log("取词：第一下 Ctrl+C 等了 %d 毫秒剪贴板没变，再发一下", time.Since(t0).Milliseconds())
-		time.Sleep(60 * time.Millisecond)
-		text, seq, err = tryCopy(seqBefore, secondWait)
-		if err == nil {
-			logging.Log("取词：第二下 Ctrl+C 才等到，离第一下 %d 毫秒", time.Since(t0).Milliseconds())
+	var text string
+	seq := seqBefore
+	err := ErrNoCopy
+	for i, wait := range []time.Duration{firstWait, secondWait, thirdWait} {
+		if i > 0 { // 没等到：再发一下
+			logging.Log("取词：第 %d 下 Ctrl+C 等了 %d 毫秒剪贴板没变，再发一下", i, time.Since(t0).Milliseconds())
+			time.Sleep(60 * time.Millisecond)
+		}
+		text, seq, err = tryCopy(seqBefore, wait)
+		if err != ErrNoCopy {
+			if i > 0 && err == nil {
+				logging.Log("取词：第 %d 下 Ctrl+C 才等到，离第一下 %d 毫秒", i+1, time.Since(t0).Milliseconds())
+			}
+			break
+		}
+	}
+	if err == ErrNoCopy {
+		// 区分两种原因：剪贴板被别的程序占着（能打开就说明不是），还是前台程序真的没响应
+		if !win32.OpenClipboard(1) {
+			logging.Log("取词：三下 Ctrl+C 都没等到，剪贴板此刻被别的程序占着")
+			err = ErrBusy
+		} else {
+			win32.CloseClipboard()
+			logging.Log("取词：三下 Ctrl+C 都没等到，剪贴板能打开，是前台程序没有响应")
 		}
 	}
 
@@ -191,7 +216,9 @@ func copySelection(restore bool) result {
 
 // tryCopy 发一下 Ctrl+C，等剪贴板变，再把文字读出来。seq 是读到时的剪贴板序号。
 func tryCopy(seqBefore uint32, wait time.Duration) (text string, seq uint32, err error) {
-	win32.SendCtrlKey('C')
+	if n := win32.SendCtrlKey('C'); n != 4 {
+		logging.Log("取词：模拟的 Ctrl+C 系统没收下（SendInput 返回 %d/4），可能前台程序权限更高", n)
+	}
 	deadline := time.Now().Add(wait)
 	for time.Now().Before(deadline) {
 		if win32.ClipboardSeq() != seqBefore {
