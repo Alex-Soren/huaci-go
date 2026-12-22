@@ -1,19 +1,36 @@
-# 划词译 · Go 版
+# 划词译
 
 [![check](https://github.com/Alex-Soren/huaci-go/actions/workflows/check.yml/badge.svg)](https://github.com/Alex-Soren/huaci-go/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-2F6FEB.svg)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows-0078D4.svg)](#)
 
-[Python 版](https://github.com/Rageer0518/huaci)的 Go 重写：功能对齐，另外多了**朗读**和**阿里云翻译**。
-编出来是一个 `huaci.exe`（约 9 MB），不需要 Python，不装任何运行时。
+Windows 上的划词翻译工具，Go 编写，编出来是一个 `huaci.exe`（约 9 MB）：不用安装、不依赖任何运行时、
+双击就能用。
 
 ```
 在屏幕任意位置划词 → 点一下小气泡 → 就地翻译
 Ctrl+Alt+S 框一块图 → 识别 → 翻译        面板上点小喇叭 → 朗读
 ```
 
+## 优点
+
+- **单文件、零依赖**：一个 exe 放哪都能跑。每一项设置都有内置默认值，数据放在 `%LOCALAPPDATA%\huaci`，
+  exe 旁边不长任何东西
+- **哪里都能划**：全局鼠标钩子，浏览器、编辑器、聊天窗口里都能划。气泡不抢焦点，点它不会把选区点没
+- **多个翻译引擎，自动兜底**：谷歌 / 阿里云 / AI（OpenAI 兼容接口）/ MyMemory，一个不通自动换下一个；
+  中英互译时自动换向，点面板上的语言对可以反过来重翻
+- **截屏翻译快**：直接调 Windows 自带的 `Windows.Media.Ocr`，同一张图约 0.2 秒，不用起子进程；
+  也可以把截图直接交给视觉模型「识别 + 翻译」
+- **朗读**：译文、原文各有一个小喇叭，中译英时点译文旁边的，读出来的是英文。谷歌朗读，
+  失败自动退到 Windows 本地语音，离线也能读
+- **深色 / 浅色 / 跟随系统**：默认深色，随时切换。按显示器缩放的高 DPI，系统调大「文本大小」界面也跟着放大
+- **不打扰**：面板、提示条是带柔和投影的浮窗，出现时淡入，从「正在翻译」到出结果是长出来的；
+  系统的「动画效果」关掉时这些动效也跟着不做。小图标取自系统自带的图标字体，和界面文字是一套粗细
+- **对剪贴板客气**：复制前后会还原剪贴板里的全部格式（图片、文件列表都算），不只是文本
+- **能自动化**：命令行翻译（`--translate`，可输出 JSON）、自检（`--selftest`）、演示模式（`--demo`）
+- **读系统代理**，也可以手动填
+
 ## 下载 / 构建
 
-到 [Releases](../../releases) 直接下载 `huaci.exe`，双击就能用：
-单个文件，不需要安装，不需要 Python，也不需要任何配置文件。同一个 Release 里还有一个带说明和许可证的
+到 [Releases](../../releases) 直接下载 `huaci.exe`。同一个 Release 里还有一个带说明和许可证的
 `huaci-go-vX.Y.Z-win64.zip`。
 
 发版很简单，打个标签推上去就行，GitHub Actions 会自动构建并把文件挂到 Release 上：
@@ -23,12 +40,9 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-
-
 自己编（要 Go 1.26+ 和 PowerShell）：
 
 ```powershell
-cd huaci-go
 powershell -ExecutionPolicy Bypass -File build.ps1          # build\huaci.exe + build\huaci-go-v1.0.0-win64.zip
 powershell -ExecutionPolicy Bypass -File build.ps1 -Version 1.2.3 -Console   # 指定版本号；-Console 保留控制台窗口
 ```
@@ -57,10 +71,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Version 1.2.3 -Console   # �
 
 **外观**：默认深色。设置的「外观」里可以改成浅色或跟随系统（Windows 设置里的「应用模式」），
 选了立刻生效、点保存才记住。划词气泡的深浅跟着外观走，`bubble_style` 只决定它是胶囊还是圆点。
-系统调大了「文本大小」界面也跟着放大。
-翻译面板和提示条是带柔和投影的浮窗，出现时淡入，从「正在翻译」到出结果是长出来的；
-系统的「动画效果」关掉时这些动效也跟着不做。小图标取自系统自带的图标字体，和界面文字是一套粗细，
-鼠标停一下会出提示（比如朗读时是「正在读，点一下停」）。
+系统调大了「文本大小」界面也跟着放大。鼠标停在图标上停一下会出提示（比如朗读时是「正在读，点一下停」）。
 
 **托盘**（默认开启；不想要就在设置里关掉）：左键打开设置，
 右键菜单有打开设置 / 暂停划词 / 开机自启 / 退出。暂停划词期间热键照常可用。
@@ -85,11 +96,11 @@ huaci.exe --demo                  演示模式：不装钩子，直接显示一�
 exe 旁边不长任何文件。
 
 想带着设置走（放 U 盘里、换电脑用）也可以：在 exe 旁边放一个 `config.json`，程序就会改用它、数据也都放在 exe 旁边。
-全部键见 [config.example.json](config.example.json)，前半段和 Python 版完全一样，旧的 `config.json` 可以直接拿来用。
-Go 版新增的：
+全部键见 [config.example.json](config.example.json)，常改的几个：
 
 | 键 | 说明 |
 |---|---|
+| `provider` | 翻译引擎：`google`（默认）/ `aliyun` / `llm` / `mymemory` |
 | `aliyun.access_key_id` / `access_key_secret` | 阿里云机器翻译的 AccessKey（RAM 用户要授 `AliyunMTFullAccess`）。填了之后 `provider` 可以选 `aliyun`，谷歌不通时也会自动顶上 |
 | `aliyun.endpoint` | 默认 `https://mt.aliyuncs.com`。开在别的区域就换成那个区域的端点，比如新加坡是 `https://mt.ap-southeast-1.aliyuncs.com` |
 | `tts.provider` | `google`（谷歌朗读，要联网）或 `sapi`（Windows 自带语音，离线）。谷歌失败会自动退到本地语音 |
@@ -100,27 +111,13 @@ Go 版新增的：
 | `proxy` | 手动代理，比如 `http://127.0.0.1:7890`。留空跟随系统代理（也认 `HTTP_PROXY` 这些环境变量） |
 | `appearance` | `dark`（默认）/ `light` / `system`（跟随系统）。气泡的深浅跟着它走 |
 
-## 和 Python 版的差异
-
-行为对齐，下面这些是顺手修的：
-
-- **不用起 PowerShell 跑 OCR 了**：直接调 Windows 自带的 `Windows.Media.Ocr`，同一张图从约 0.95 秒降到约 0.2 秒
-- **OCR 放大策略**：认不出字时按原图换 3 倍、1 倍重试（Python 版的「3 倍」其实是在 2 倍图上再乘 3）
-- **截图来源一律用 OCR 提示词**，不会把短的中文行当成「单词」去查词典
-- **换向重翻时保留「来自截图」的标记**；视觉模型直接翻出来的结果不能换向
-- **框选期间忽略划词和翻译/设置热键**，不会报「没读到选中的文字」
-- **读系统代理**：Go 默认不读 Windows 的代理设置，这里读注册表里的，也支持手动填
-- **复制前后会还原剪贴板里的全部格式**（图片、文件列表都算），不只是文本
-- **右键取消框选**时等松开再收窗口，那一下「松开」不会漏给下面的程序
-- 托盘可以随时在设置里开关，不用重启；`--quit` 走窗口消息，不用模拟按键
-- 没移植的东西：RapidOCR、热键可配置（`hotkey` 键还在，但不生效）
-
 ## 已知限制
 
 - **本地 OCR 的质量取决于系统装了哪些语言包**：只有装了「光学字符识别」的语言才认得（设置 → 时间和语言 → 语言和区域）。
   12px 以下的小字、细体的大字（比如锁屏时钟）、带复杂背景的字，识别率会明显下降
-- 提权窗口（任务管理器、以管理员身份运行的程序）里选中的文字读不到，和 Python 版一样
+- 提权窗口（任务管理器、以管理员身份运行的程序）里选中的文字读不到
 - 谷歌翻译和谷歌朗读都是非官方接口，偶尔会限流；翻译会自动退到 MyMemory，朗读会退到本地语音
+- 快捷键暂不可配置（配置里的 `hotkey` 键不生效）
 
 ## 开发
 
@@ -141,7 +138,7 @@ huaci-go/
 ```powershell
 go vet ./...; go test ./...          # 单元测试 + 本机的实测项（要桌面的用 -short 跳过）
 go test ./internal/app -run Live -v  # 真的弹窗口、联网翻译的流程测试；会动屏幕，先设 HUACI_UI_TEST=1
-go run ./tools/e2e                  # 启动 huaci.exe，模拟划词/点击/热键的端到端测试（跑的时候别碰电脑）
+go run ./tools/e2e                  # 启动 huaci.exe，模拟划词/点击/热键的端到端测试（等你停手 2 秒才动手，跑的时候别碰电脑）
 go run . --selftest                 # 自检：环境、剪贴板、钩子、翻译、朗读、系统集成
 ```
 
@@ -151,9 +148,9 @@ go run . --selftest                 # 自检：环境、剪贴板、钩子、翻
 $env:HUACI_DUMP_DIR = "$env:TEMP\huaci_dump"; go test ./internal/ui -run TestUIDump -v
 ```
 
-调试日志：设环境变量 `HUACI_DEBUG=1` 再启动，`huaci.log` 里会记每个事件。
+调试日志：设环境变量 `HUACI_DEBUG=1` 再启动，`huaci.log` 里会记每个事件（不记键盘按键）。
 
-打 tag `v*` 推上去，GitHub Actions 会自动构建并建 Release（Python 版的 tag 是 `v*`，两个仓库各管各的）。
+打 tag `v*` 推上去，GitHub Actions 会自动构建并建 Release。
 
 ## License
 
