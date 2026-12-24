@@ -23,7 +23,7 @@ import (
 )
 
 // Version 版本号。发版时改这里；构建脚本（build.ps1）也会用 -ldflags "-X main.Version=…" 盖掉它。
-var Version = "1.0.1"
+var Version = "1.0.2"
 
 // singleInstanceMutex 单实例互斥量的名字（和 Python 版同名：两个版本不能同时跑）。
 const singleInstanceMutex = "HuaciTranslator.SingleInstance"

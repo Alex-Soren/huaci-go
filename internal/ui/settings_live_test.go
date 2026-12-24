@@ -176,3 +176,82 @@ func TestSettingsLive(t *testing.T) {
 		t.Error("里面有字的输入框不该被藏起来")
 	}
 }
+
+// TestSettingsThemeSwitchLive 设置窗口开着时换外观（深色 → 浅色 → 深色）：填了字的输入框要跟着换颜色。
+// 输入框是系统画的子控件，父窗口带 WS_CLIPCHILDREN，重绘盖不到它们——以前不叫它们重画，
+// 切到浅色后它们还留着深色主题的底色（黑底白字），看起来就是"浅色下填 API 的地方是黑的"。
+//
+//	HUACI_UI_TEST=1 go test ./internal/ui -run SettingsThemeSwitchLive -v
+func TestSettingsThemeSwitchLive(t *testing.T) {
+	if os.Getenv("HUACI_UI_TEST") == "" {
+		t.Skip("会真的弹出设置窗口（不抢焦点）；设 HUACI_UI_TEST=1 再跑")
+	}
+	if win32.SessionLocked() {
+		t.Skip("屏幕锁着")
+	}
+	runtime.LockOSThread()
+	win32.SetDPIAware()
+	if err := Init(); err != nil {
+		t.Fatal(err)
+	}
+	theme.Configure("dark")
+	defer theme.Configure("dark")
+	cfg := config.Defaults()
+	cfg.Appearance = "dark"
+	s := NewSettings(NewScale(), func() config.Config { return cfg }, func(config.Config) {}, nil)
+	s.passive = true
+	s.Show()
+	defer s.Hide()
+	// 这个测试要从屏幕上取色：把窗口提到前台，免得上面压着别的窗口（比如微信）采到人家的颜色
+	s.win.Activate()
+	pump(250)
+
+	// 量"模型"输入框里靠右一点的底色（文字后面那一截纯背景）的平均亮度
+	bg := func() (r, g, b int) {
+		t.Helper()
+		h := s.edits["llm_model"]
+		cr := win32.ControlRect(h, s.win.Handle())
+		ox, oy := win32.ClientOrigin(s.win.Handle())
+		x := ox + cr[2] - 14
+		y := oy + (cr[1]+cr[3])/2
+		if under := win32.WindowFromPoint(x, y); under != h {
+			t.Skipf("采样点 (%d,%d) 被别的窗口 %#x 挡住了，这次量不了", x, y, under)
+		}
+		dib := win32.CaptureScreen(x-4, y-2, 8, 4)
+		if dib == nil {
+			t.Fatal("抓不到输入框")
+		}
+		defer dib.Free()
+		img := dib.ToRGBA()
+		np := len(img.Pix) / 4
+		for i := 0; i+2 < len(img.Pix); i += 4 {
+			r += int(img.Pix[i])
+			g += int(img.Pix[i+1])
+			b += int(img.Pix[i+2])
+		}
+		return r / np, g / np, b / np
+	}
+	avg := func(r, g, b int) int { return (r + g + b) / 3 }
+
+	r, g, b := bg()
+	t.Logf("深色外观下输入框底色 %d,%d,%d", r, g, b)
+	if avg(r, g, b) > 90 {
+		t.Errorf("深色外观下输入框该是深底，实际 %d,%d,%d", r, g, b)
+	}
+
+	s.setChip("appearance", "light") // 和真的点「浅色」走同一条路
+	pump(300)
+	r, g, b = bg()
+	t.Logf("点「浅色」后输入框底色 %d,%d,%d", r, g, b)
+	if avg(r, g, b) < 170 {
+		t.Errorf("切到浅色后输入框还是深底（%d,%d,%d）：子控件没跟着换颜色重画", r, g, b)
+	}
+
+	s.setChip("appearance", "dark")
+	pump(300)
+	r, g, b = bg()
+	t.Logf("再点「深色」后输入框底色 %d,%d,%d", r, g, b)
+	if avg(r, g, b) > 90 {
+		t.Errorf("切回深色后输入框该是深底，实际 %d,%d,%d", r, g, b)
+	}
+}

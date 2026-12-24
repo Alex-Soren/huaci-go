@@ -588,6 +588,11 @@ func (s *Settings) retheme() {
 	s.win.TitleBarDark(T.IsDark)
 	win32.DeleteBrush(s.brush)
 	s.brush = win32.SolidBrush(T.Field)
+	// 输入框是系统画的子控件，父窗口带 WS_CLIPCHILDREN，重绘盖不到它们：得叫它们自己重画一遍，
+	// 否则它们还留着换外观之前的颜色——深色切到浅色后，填了字的输入框还是黑底白字。
+	for _, h := range s.edits {
+		win32.InvalidateControl(h)
+	}
 	s.win.Invalidate()
 }
 

@@ -1011,6 +1011,14 @@ func ControlVisible(hwnd HWND) bool {
 	return r != 0
 }
 
+// InvalidateControl 让一个子控件（不是 *Window 对象的那种，比如编辑框）整个重画。
+// 用在配色变了之后叫它按新颜色重新画一遍：父窗口带 WS_CLIPCHILDREN 时，父窗口重绘盖不到子控件。
+func InvalidateControl(hwnd HWND) {
+	if hwnd != 0 {
+		_, _, _ = pInvalidateRect.Call(uintptr(hwnd), 0, 1)
+	}
+}
+
 var pMapWindowPoints = user32.NewProc("MapWindowPoints")
 
 // ControlRect 子控件在父窗口客户区里的位置 [左, 上, 右, 下]。
